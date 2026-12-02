@@ -1,0 +1,36 @@
+openapi: 3.0.3
+info:
+  title: EduSphere LMS API
+  version: 1.0.0
+servers:
+  - url: http://localhost:4000
+paths:
+  /health:
+    get:
+      summary: API health
+      responses:
+        '200': {description: Healthy}
+  /api/v1/courses:
+    get:
+      summary: List published courses
+      responses:
+        '200': {description: Course list}
+    post:
+      summary: Create course (instructor/author/admin)
+      responses:
+        '201': {description: Course created}
+  /api/v1/courses/{id}/enroll:
+    post:
+      summary: Enroll current learner
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: {type: integer}
+      responses:
+        '201': {description: Enrollment saved}
+  /api/v1/progress:
+    get:
+      summary: Current learner progress
+      responses:
+        '200': {description: Progress list}

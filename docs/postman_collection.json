@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "EduSphere LMS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "user",
+      "value": "learner@example.com"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Courses",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-demo-user",
+            "value": "{{user}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/courses"
+      }
+    },
+    {
+      "name": "Enroll",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-demo-user",
+            "value": "{{user}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/courses/1/enroll"
+      }
+    },
+    {
+      "name": "Progress",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-demo-user",
+            "value": "{{user}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/progress"
+      }
+    }
+  ]
+}
